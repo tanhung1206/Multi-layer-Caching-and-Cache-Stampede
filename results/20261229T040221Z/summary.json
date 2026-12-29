@@ -1,0 +1,1266 @@
+[
+  {
+    "scenario": "hot",
+    "vus": 10,
+    "mode": "baseline",
+    "stats": {
+      "coalesced": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 10,
+        "min": 10,
+        "max": 10,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 58.628375000000005,
+        "min": 53.756833,
+        "max": 67.3995625,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 59.1872792,
+        "min": 53.9684061,
+        "max": 67.60019770000001,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 59.192889439999995,
+        "min": 54.02458122,
+        "max": 67.62067234000001,
+        "n": 5
+      },
+      "requests": {
+        "median": 10,
+        "min": 10,
+        "max": 10,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 0,
+        "min": 0,
+        "max": 1,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 166.66666666666666,
+        "min": 147.05882352941177,
+        "max": 185.1851851851852,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "hot",
+    "vus": 10,
+    "mode": "treatment",
+    "stats": {
+      "coalesced": {
+        "median": 9,
+        "min": 9,
+        "max": 9,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 55.391020499999996,
+        "min": 52.9701455,
+        "max": 58.4491665,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 55.57635435,
+        "min": 53.23724375,
+        "max": 58.77005435,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 55.639504470000006,
+        "min": 53.25924875,
+        "max": 58.79504447,
+        "n": 5
+      },
+      "requests": {
+        "median": 10,
+        "min": 10,
+        "max": 10,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 0,
+        "min": 0,
+        "max": 1,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 178.57142857142858,
+        "min": 169.4915254237288,
+        "max": 188.67924528301887,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "hot",
+    "vus": 50,
+    "mode": "baseline",
+    "stats": {
+      "coalesced": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 50,
+        "min": 50,
+        "max": 50,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 59.313458499999996,
+        "min": 55.052104,
+        "max": 69.6683745,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 61.88439185,
+        "min": 55.621960599999994,
+        "max": 70.7791769,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 62.33165233,
+        "min": 55.676722330000004,
+        "max": 70.88390267,
+        "n": 5
+      },
+      "requests": {
+        "median": 50,
+        "min": 50,
+        "max": 50,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 1,
+        "min": 1,
+        "max": 11,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 793.6507936507936,
+        "min": 704.2253521126761,
+        "max": 892.8571428571429,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "hot",
+    "vus": 50,
+    "mode": "treatment",
+    "stats": {
+      "coalesced": {
+        "median": 49,
+        "min": 49,
+        "max": 49,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 59.584896,
+        "min": 54.435333,
+        "max": 60.547479499999994,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 60.2837875,
+        "min": 54.8650227,
+        "max": 61.629092150000005,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 60.47775625,
+        "min": 55.453045669999995,
+        "max": 61.87675233,
+        "n": 5
+      },
+      "requests": {
+        "median": 50,
+        "min": 50,
+        "max": 50,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 1,
+        "min": 0,
+        "max": 6,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 819.672131147541,
+        "min": 806.4516129032259,
+        "max": 892.8571428571429,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "hot",
+    "vus": 100,
+    "mode": "baseline",
+    "stats": {
+      "coalesced": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 85.029917,
+        "min": 78.8103545,
+        "max": 90.14681250000001,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 112.2618774,
+        "min": 105.38185385,
+        "max": 117.377733,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 112.7664955,
+        "min": 105.62441908,
+        "max": 117.61118351,
+        "n": 5
+      },
+      "requests": {
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 3,
+        "min": 1,
+        "max": 3,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 877.1929824561404,
+        "min": 847.457627118644,
+        "max": 943.3962264150944,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "hot",
+    "vus": 100,
+    "mode": "treatment",
+    "stats": {
+      "coalesced": {
+        "median": 99,
+        "min": 99,
+        "max": 99,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 59.4195005,
+        "min": 57.232104,
+        "max": 62.168396,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 61.37231905,
+        "min": 58.377219049999994,
+        "max": 64.34627705,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 61.51289783,
+        "min": 58.60991083,
+        "max": 64.56356167,
+        "n": 5
+      },
+      "requests": {
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 2,
+        "min": 2,
+        "max": 7,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 1612.9032258064517,
+        "min": 1538.4615384615386,
+        "max": 1694.915254237288,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "hot",
+    "vus": 200,
+    "mode": "baseline",
+    "stats": {
+      "coalesced": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 200,
+        "min": 200,
+        "max": 200,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 141.349,
+        "min": 133.7257705,
+        "max": 143.380688,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 219.8490434,
+        "min": 216.02533125,
+        "max": 222.9622705,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 220.98064634,
+        "min": 216.48172316,
+        "max": 224.83535667,
+        "n": 5
+      },
+      "requests": {
+        "median": 200,
+        "min": 200,
+        "max": 200,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 5,
+        "min": 4,
+        "max": 6,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 900.9009009009009,
+        "min": 881.0572687224669,
+        "max": 917.4311926605504,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "hot",
+    "vus": 200,
+    "mode": "treatment",
+    "stats": {
+      "coalesced": {
+        "median": 199,
+        "min": 199,
+        "max": 199,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 59.3198755,
+        "min": 57.8509375,
+        "max": 63.250521000000006,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 63.371967,
+        "min": 60.080304500000004,
+        "max": 65.8111271,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 63.87485440999999,
+        "min": 60.45911375,
+        "max": 66.33606476,
+        "n": 5
+      },
+      "requests": {
+        "median": 200,
+        "min": 200,
+        "max": 200,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 5,
+        "min": 3,
+        "max": 7,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 2985.0746268656717,
+        "min": 2777.777777777778,
+        "max": 3278.688524590164,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "warm",
+    "vus": 10,
+    "mode": "baseline",
+    "stats": {
+      "coalesced": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0.9999600356253854,
+        "min": 0.9999435171848965,
+        "max": 0.9999606631076144,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 0.100542,
+        "min": 0.099834,
+        "max": 0.101417,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 0.214708,
+        "min": 0.211209,
+        "max": 0.218708,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 0.6132228999999991,
+        "min": 0.584008149999999,
+        "max": 0.6795,
+        "n": 5
+      },
+      "requests": {
+        "median": 175806,
+        "min": 174253,
+        "max": 177950,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 2497,
+        "min": 2494,
+        "max": 2499,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 70463.32665330662,
+        "min": 69701.2,
+        "max": 71236.98959167334,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "warm",
+    "vus": 10,
+    "mode": "treatment",
+    "stats": {
+      "coalesced": {
+        "median": 9,
+        "min": 7,
+        "max": 9,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0.9999445239601016,
+        "min": 0.9999419320372565,
+        "max": 0.9999555251644179,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0.9999500715640914,
+        "min": 0.9999477388335307,
+        "max": 0.9999610845188657,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 0.100542,
+        "min": 0.099875,
+        "max": 0.100833,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 0.211875,
+        "min": 0.21041615,
+        "max": 0.227625,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 0.6233903799999965,
+        "min": 0.5046838399999993,
+        "max": 0.7014406399999998,
+        "n": 5
+      },
+      "requests": {
+        "median": 179383,
+        "min": 172212,
+        "max": 180258,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 2498,
+        "min": 2496,
+        "max": 2499,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 71753.2,
+        "min": 68939.95196156926,
+        "max": 72132.05282112845,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "warm",
+    "vus": 50,
+    "mode": "baseline",
+    "stats": {
+      "coalesced": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0.9998864324651726,
+        "min": 0.9998255563638523,
+        "max": 0.9999628661900036,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 0.19966650000000002,
+        "min": 0.198125,
+        "max": 0.211625,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 1.0244167499999999,
+        "min": 0.9705,
+        "max": 1.160125,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 1.7095524999999996,
+        "min": 1.6010411599999999,
+        "max": 1.9294355899999998,
+        "n": 5
+      },
+      "requests": {
+        "median": 301186,
+        "min": 269428,
+        "max": 316992,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 2494,
+        "min": 2494,
+        "max": 2497,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 120570.85668534828,
+        "min": 107987.1743486974,
+        "max": 127000,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "warm",
+    "vus": 50,
+    "mode": "treatment",
+    "stats": {
+      "coalesced": {
+        "median": 10,
+        "min": 6,
+        "max": 39,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0.9999647374866163,
+        "min": 0.9998677672836425,
+        "max": 0.9999781410526645,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0.9999679431696512,
+        "min": 0.9998710731015514,
+        "max": 0.9999812637594266,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 0.196125,
+        "min": 0.191875,
+        "max": 0.201708,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 0.9941557499999994,
+        "min": 0.959375,
+        "max": 1.05225,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 1.68275,
+        "min": 1.616708,
+        "max": 1.7296530799999994,
+        "n": 5
+      },
+      "requests": {
+        "median": 311867,
+        "min": 292277,
+        "max": 320235,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 2498,
+        "min": 2496,
+        "max": 2500,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 124678.65707434053,
+        "min": 117004.40352281825,
+        "max": 128145.2581032413,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "warm",
+    "vus": 100,
+    "mode": "baseline",
+    "stats": {
+      "coalesced": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0.9999313036281499,
+        "min": 0.9997458273320342,
+        "max": 0.9999807128529548,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 0.319333,
+        "min": 0.312708,
+        "max": 0.349917,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 1.744209,
+        "min": 1.6642205999999988,
+        "max": 1.9515665999999996,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 2.91646892,
+        "min": 2.724907499999999,
+        "max": 3.365911679999999,
+        "n": 5
+      },
+      "requests": {
+        "median": 305413,
+        "min": 271469,
+        "max": 311088,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 2498,
+        "min": 2494,
+        "max": 2499,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 122277.2,
+        "min": 108544.18232706917,
+        "max": 124484.99399759904,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "warm",
+    "vus": 100,
+    "mode": "treatment",
+    "stats": {
+      "coalesced": {
+        "median": 23,
+        "min": 6,
+        "max": 60,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0.9999226814087447,
+        "min": 0.9998028818034053,
+        "max": 0.999976885484084,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0.9999259030167137,
+        "min": 0.9998061132492511,
+        "max": 0.9999801875577863,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 0.31625,
+        "min": 0.3140625,
+        "max": 0.349083,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 1.688625,
+        "min": 1.6423455999999983,
+        "max": 1.9520962999999996,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 2.8316517799999983,
+        "min": 2.74375,
+        "max": 3.3485125399999993,
+        "n": 5
+      },
+      "requests": {
+        "median": 307779,
+        "min": 268995,
+        "max": 310404,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 2495,
+        "min": 2494,
+        "max": 2499,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 123308.89423076923,
+        "min": 107813.62725450902,
+        "max": 124360.57692307692,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "warm",
+    "vus": 200,
+    "mode": "baseline",
+    "stats": {
+      "coalesced": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0.9998906068924495,
+        "min": 0.9998726539940181,
+        "max": 0.9999833003236397,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 0.459833,
+        "min": 0.427334,
+        "max": 0.483334,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 2.6657917999999974,
+        "min": 2.4215874999999984,
+        "max": 2.729741599999999,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 4.690138359999999,
+        "min": 4.552741959999998,
+        "max": 4.920779,
+        "n": 5
+      },
+      "requests": {
+        "median": 292523,
+        "min": 289478,
+        "max": 299407,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 2497,
+        "min": 2494,
+        "max": 2499,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 117056.02240896359,
+        "min": 116023.24649298597,
+        "max": 119858.68694955965,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "warm",
+    "vus": 200,
+    "mode": "treatment",
+    "stats": {
+      "coalesced": {
+        "median": 21,
+        "min": 0,
+        "max": 50,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0.9999216306523891,
+        "min": 0.9998129003382469,
+        "max": 0.9999966405864192,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0.9999251928954624,
+        "min": 0.9998165689590656,
+        "max": 1,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 0.443125,
+        "min": 0.435875,
+        "max": 0.4848125,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 2.604667,
+        "min": 2.564208,
+        "max": 3.004032699999998,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 4.69478318,
+        "min": 4.496929199999998,
+        "max": 5.34632273,
+        "n": 5
+      },
+      "requests": {
+        "median": 293834,
+        "min": 272582,
+        "max": 299157,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 2498,
+        "min": 2496,
+        "max": 2500,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 117674.80977172607,
+        "min": 108945.64348521183,
+        "max": 119614.95401839264,
+        "n": 5
+      }
+    }
+  }
+]

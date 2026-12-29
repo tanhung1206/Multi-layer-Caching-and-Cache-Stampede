@@ -1,0 +1,134 @@
+# Mọi biến ${TÊN:-giá_trị} đều có mặc định, nên chạy được ngay mà không cần file .env.
+name: cache-stampede
+
+services:
+  app:
+    build:
+      context: .
+      target: server
+    environment:
+      PORT: "8080"
+      # pool_max_conns được cố định: mặc định của pgx phụ thuộc số CPU,
+      # khiến mỗi máy có một cấu hình kết nối khác nhau. pool_min_conns bằng đúng giá trị
+      # đó để mở sẵn kết nối, không tính thời gian mở kết nối vào latency.
+      DATABASE_URL: "postgres://${POSTGRES_USER:-seminar}:${POSTGRES_PASSWORD:-seminar}@postgres:5432/${POSTGRES_DB:-seminar}?sslmode=disable&pool_max_conns=${DB_MAX_CONNS:-50}&pool_min_conns=${DB_MAX_CONNS:-50}"
+      # pool_size cũng cố định vì mặc định của go-redis là 10 x số CPU.
+      REDIS_URL: "redis://redis:6379/0?pool_size=200&min_idle_conns=200"
+      DB_QUERY_DELAY: "${DB_QUERY_DELAY:-50ms}"
+      L1_TTL: "${L1_TTL:-2s}"
+      L2_TTL: "${L2_TTL:-5s}"
+      CACHE_MODE: "${CACHE_MODE:-baseline}"
+      RESULTS_DIR: /results
+    volumes:
+      # Dashboard đọc kết quả benchmark chính thức từ đây.
+      - ./results:/results:ro
+    ports:
+      # Chỉ mở trên máy local, không cho máy khác trong mạng truy cập.
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  # PostgreSQL và Redis không mở cổng ra máy host, tránh trùng với bản đã cài sẵn.
+  # Muốn truy cập: docker compose exec postgres psql ... / docker compose exec redis redis-cli
+  postgres:
+    image: postgres:18.7-alpine3.25
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-seminar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-seminar}
+      POSTGRES_DB: ${POSTGRES_DB:-seminar}
+    volumes:
+      # Từ PostgreSQL 18, volume đặt ở /var/lib/postgresql (không còn /data ở cuối).
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # -h 127.0.0.1: lúc khởi tạo lần đầu, image chạy một server tạm chỉ nghe qua
+      # Unix socket. Kiểm tra qua TCP để không báo "healthy" quá sớm.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 30s
+
+  redis:
+    image: redis:8.12.2-alpine3.23
+    # Redis chỉ dùng làm cache nên tắt ghi dữ liệu xuống đĩa.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  # Chỉ chạy khi gọi "docker compose run --rm test", không khởi động cùng các service khác.
+  # Dùng image Debian vì race detector cần gcc, image alpine không có sẵn.
+  test:
+    image: golang:1.27.5-trixie
+    profiles: ["test"]
+    working_dir: /src
+    # -count=1: luôn chạy lại, vì Go không biết dữ liệu trong PostgreSQL đã đổi hay chưa.
+    command: ["go", "test", "-race", "-count=1", "./..."]
+    environment:
+      TEST_DATABASE_URL: "postgres://${POSTGRES_USER:-seminar}:${POSTGRES_PASSWORD:-seminar}@postgres:5432/${POSTGRES_DB:-seminar}?sslmode=disable"
+      # Database số 1: tách khỏi cache của backend (số 0).
+      TEST_REDIS_URL: "redis://redis:6379/1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - .:/src:ro
+      - go-cache:/go/pkg/mod
+      - go-build-cache:/root/.cache/go-build
+
+  # Xem cache hoạt động: docker compose run --rm demo
+  demo:
+    image: curlimages/curl:8.24.0
+    profiles: ["demo"]
+    entrypoint: ["sh", "/scripts/demo-cache.sh"]
+    volumes:
+      - ./scripts:/scripts:ro
+    depends_on:
+      app:
+        condition: service_healthy
+
+  # Tái hiện cache stampede: docker compose run --rm stampede [số request, mặc định 100]
+  stampede:
+    image: curlimages/curl:8.24.0
+    profiles: ["demo"]
+    entrypoint: ["sh", "/scripts/demo-stampede.sh"]
+    volumes:
+      - ./scripts:/scripts:ro
+    depends_on:
+      app:
+        condition: service_healthy
+
+  # Benchmark chính thức: docker compose run --rm measure
+  measure:
+    build:
+      context: .
+      target: measure
+    profiles: ["measure"]
+    environment:
+      RUNS: "${RUNS:-5}"
+      LEVELS: "${LEVELS:-10,50,100,200}"
+      SCENARIOS: "${SCENARIOS:-hot,warm}"
+      RESULTS_DIR: /results
+    volumes:
+      - ./results:/results
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  go-cache:
+  go-build-cache:

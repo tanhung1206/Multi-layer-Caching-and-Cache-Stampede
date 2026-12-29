@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cache stampede và Singleflight</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Cache stampede và Singleflight</h1>
+    <p>Khi một sản phẩm hot hết hạn ở cả hai tầng cache, Singleflight giảm được bao nhiêu truy vấn xuống PostgreSQL, và ảnh hưởng thế nào đến thời gian phản hồi?</p>
+  </header>
+
+  <section aria-labelledby="demo-title">
+    <div class="section-head">
+      <h2 id="demo-title">Chạy thử</h2>
+      <span class="badge">Demo một lần chạy, không phải số liệu chính thức</span>
+    </div>
+
+    <form id="controls">
+      <fieldset class="modes">
+        <legend>Chế độ</legend>
+        <label><input type="radio" name="mode" value="both" checked><span>So sánh cả hai</span></label>
+        <label><input type="radio" name="mode" value="baseline"><span>Baseline</span></label>
+        <label><input type="radio" name="mode" value="treatment"><span>Treatment</span></label>
+      </fieldset>
+      <label class="field">Request đồng thời
+        <input name="concurrency" type="number" min="1" max="200" step="1" value="100" required>
+      </label>
+      <label class="field">L1 TTL (giây)
+        <input name="l1" type="number" min="0.5" max="5" step="0.5" value="2" required>
+      </label>
+      <label class="field">L2 TTL (giây)
+        <input name="l2" type="number" min="0.5" max="10" step="0.5" value="5" required>
+      </label>
+      <label class="field">Độ trễ database (ms)
+        <input name="delay" type="number" min="0" max="500" step="10" value="50" required>
+      </label>
+      <button id="run" type="submit">Chạy thử</button>
+      <button id="stop" type="button" hidden>Dừng</button>
+    </form>
+    <p id="status" role="status">Cứ 0,5 giây có một đợt request cùng hỏi một sản phẩm, cho tới khi cache hết hạn rồi được nạp lại.</p>
+
+    <div class="card">
+      <h3>Đường đi của request <span id="arch-mode"></span></h3>
+      <ol class="arch" id="arch">
+        <li data-node="requests">
+          <b>Người dùng</b><small>request đã gửi</small>
+          <small class="figure"><strong data-value="requests">–</strong></small>
+        </li>
+        <li data-node="l1">
+          <b>L1</b><small>bộ nhớ backend</small>
+          <small class="figure"><strong data-value="l1_hits">–</strong> hit</small>
+          <small><span data-value="l1_misses">–</span> miss</small>
+          <div class="ttl"><i data-ttl="l1"></i></div><small data-ttl-text="l1">&nbsp;</small>
+        </li>
+        <li data-node="singleflight">
+          <b>Singleflight</b><small data-sf-state>chỉ có ở Treatment</small>
+          <small class="figure"><strong data-value="coalesced">–</strong> được gộp</small>
+        </li>
+        <li data-node="l2">
+          <b>L2</b><small>Redis</small>
+          <small class="figure"><strong data-value="l2_hits">–</strong> hit</small>
+          <small><span data-value="l2_misses">–</span> miss</small>
+          <div class="ttl"><i data-ttl="l2"></i></div><small data-ttl-text="l2">&nbsp;</small>
+        </li>
+        <li data-node="db">
+          <b>PostgreSQL</b><small>nguồn dữ liệu gốc</small>
+          <small class="figure"><strong data-value="db_queries">–</strong> truy vấn</small>
+          <small data-db-state>&nbsp;</small>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Số truy vấn PostgreSQL trong mỗi 0,5 giây</h3>
+      <div class="plot"><canvas id="timeline" role="img" aria-label="Số truy vấn PostgreSQL theo thời gian của hai chế độ, có bảng số liệu bên dưới"></canvas></div>
+      <details><summary>Xem dạng bảng</summary><div class="scroll"><table id="timeline-table"></table></div></details>
+    </div>
+
+    <div class="card">
+      <h3>So sánh hai chế độ</h3>
+      <p id="headline" hidden></p>
+      <div class="scroll"><table id="compare"></table></div>
+      <p class="note">Request được gộp không tính là cache hit, nên tỷ lệ hit của Treatment có thể thấp hơn Baseline dù nó truy vấn PostgreSQL ít hơn.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="bench-title">
+    <div class="section-head">
+      <h2 id="bench-title">Benchmark chính thức</h2>
+      <span class="badge official">Đo bằng k6, nhiều lần, có dữ liệu thô</span>
+    </div>
+    <p id="bench-info">Đang tải…</p>
+    <div id="bench" hidden>
+      <p>Tất cả request đến đúng lúc cả L1 và L2 đã hết hạn. Mỗi cột là trung vị của các lần đo.</p>
+      <div class="pair">
+        <div class="card">
+          <h3>Số truy vấn PostgreSQL</h3>
+          <div class="plot"><canvas id="bench-db" role="img" aria-label="Số truy vấn PostgreSQL theo số request đồng thời, có bảng số liệu bên dưới"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Latency p95 (ms)</h3>
+          <div class="plot"><canvas id="bench-p95" role="img" aria-label="Latency p95 theo số request đồng thời, có bảng số liệu bên dưới"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Lúc cache hết hạn</h3>
+        <div class="scroll"><table id="bench-hot"></table></div>
+        <h3>Lúc cache còn hiệu lực</h3>
+        <div class="scroll"><table id="bench-warm"></table></div>
+        <p class="note">Mỗi ô: trung vị (nhỏ nhất–lớn nhất). Chỉ có một số nghĩa là mọi lần đo như nhau.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

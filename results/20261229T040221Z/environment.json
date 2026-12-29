@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-12-29T04:02:21Z",
+  "runs_per_cell": 5,
+  "concurrency_levels": [
+    10,
+    50,
+    100,
+    200
+  ],
+  "k6_version": "k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/arm64)",
+  "docker_cpus": 10,
+  "docker_memory_kb": "8126672",
+  "arch": "arm64",
+  "backend": {
+    "db_max_conns": 50,
+    "db_query_delay_ms": 50,
+    "go_version": "go1.27.5",
+    "l1_ttl_ms": 2000,
+    "l2_ttl_ms": 5000,
+    "mode": "baseline",
+    "redis_pool_size": 200
+  }
+}

@@ -1,0 +1,160 @@
+[
+  {
+    "scenario": "hot",
+    "vus": 90,
+    "mode": "baseline",
+    "stats": {
+      "coalesced": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 90,
+        "min": 90,
+        "max": 90,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 63.2057715,
+        "min": 60.0413545,
+        "max": 64.8637295,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 117.8277606,
+        "min": 112.30101495,
+        "max": 119.09760014999999,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 118.09599075,
+        "min": 112.56092073,
+        "max": 119.69271613000001,
+        "n": 5
+      },
+      "requests": {
+        "median": 90,
+        "min": 90,
+        "max": 90,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 3,
+        "min": 1,
+        "max": 3,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 756.3025210084033,
+        "min": 750,
+        "max": 789.4736842105264,
+        "n": 5
+      }
+    }
+  },
+  {
+    "scenario": "hot",
+    "vus": 90,
+    "mode": "treatment",
+    "stats": {
+      "coalesced": {
+        "median": 89,
+        "min": 89,
+        "max": 89,
+        "n": 5
+      },
+      "db_queries": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "n": 5
+      },
+      "error_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l1_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "l2_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "overall_hit_rate": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "p50_ms": {
+        "median": 58.029416499999996,
+        "min": 55.544750500000006,
+        "max": 62.085375,
+        "n": 5
+      },
+      "p95_ms": {
+        "median": 59.7358314,
+        "min": 56.872314249999995,
+        "max": 63.54077935,
+        "n": 5
+      },
+      "p99_ms": {
+        "median": 60.10724076,
+        "min": 57.21224738,
+        "max": 63.77522951,
+        "n": 5
+      },
+      "requests": {
+        "median": 90,
+        "min": 90,
+        "max": 90,
+        "n": 5
+      },
+      "start_spread_ms": {
+        "median": 2,
+        "min": 1,
+        "max": 3,
+        "n": 5
+      },
+      "throughput_rps": {
+        "median": 1475.4098360655737,
+        "min": 1406.25,
+        "max": 1551.7241379310344,
+        "n": 5
+      }
+    }
+  }
+]
